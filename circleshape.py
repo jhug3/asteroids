@@ -8,15 +8,23 @@ class CircleShape(pygame.sprite.Sprite):
             super().__init__(self.containers)
         else:
             super().__init__()
-
         self.position = pygame.Vector2(x, y)
         self.velocity = pygame.Vector2(0, 0)
         self.radius = radius
 
     def draw(self, screen):
-        # must override
+        # must override 
         pass
 
     def update(self, dt):
-        # must override
+        # must override 
         pass
+
+    def collides_with(self, other_circle):
+        # Gets the radius of the two objects, then adds them. Then checks the distance to see if there is a collision.
+        radii = self.radius + other_circle.radius
+        distance = self.position.distance_to(other_circle.position)
+        if (distance > radii):
+            return False
+        else:
+            return True
